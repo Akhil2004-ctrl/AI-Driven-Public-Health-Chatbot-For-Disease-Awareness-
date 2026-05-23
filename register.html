@@ -1,0 +1,11 @@
+<h2>Register</h2>
+<form method="post">
+  <input name="username" required placeholder="Username">
+  <input name="password" type="password" required placeholder="Password">
+  <select name="role">
+    <option value="user">Patient</option>
+    <option value="doctor">Doctor</option>
+  </select>
+  <button>Register</button>
+</form>
+<p style="color:red">{{ error }}</p>

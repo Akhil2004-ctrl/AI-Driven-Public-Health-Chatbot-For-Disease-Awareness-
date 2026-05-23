@@ -1,0 +1,24 @@
+{
+  "hyderabad": [
+    {"name": "Gandhi Hospital", "phone": "040-27505566"},
+    {"name": "Apollo Hospital", "phone": "040-23607777"}
+  ],
+  "bangalore": [
+    {"name": "Victoria Hospital", "phone": "080-26701150"},
+    {"name": "Manipal Hospital", "phone": "080-25023456"}
+  ],
+  "chennai": [
+    {"name": "Rajiv Gandhi Government Hospital", "phone": "044-25305000"},
+    {"name": "Apollo Chennai", "phone": "044-28293333"}
+  ],
+  "kurnool": [
+    {"name": "Government General Hospital, Kurnool", "phone": "08518-255199"},
+    {"name": "Viswabharathi Hospital", "phone": "08518-250999"},
+    {"name": "RDR Hospital", "phone": "08518-220123"}
+  ],
+  "tirupati": [
+    {"name": "SVIMS Hospital, Tirupati", "phone": "0877-2287777"},
+    {"name": "Sri Ramadevi Multi Super Speciality Hospital", "phone": "0877-2220999"},
+    {"name": "Apollo Speciality Hospital, Tirupati", "phone": "0877-2285000"}
+  ]
+}

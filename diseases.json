@@ -1,0 +1,137 @@
+{
+  "Common Cold": {
+    "symptoms_en": ["cold", "runny nose", "sneezing", "cough"],
+    "symptoms_te": ["జలుబు", "ముక్కు కారడం", "తుమ్ములు", "దగ్గు"],
+
+    "risk_en": "Low",
+    "risk_te": "తక్కువ",
+
+    "prevention_en": [
+      "Drink warm fluids",
+      "Maintain personal hygiene",
+      "Avoid cold exposure"
+    ],
+    "prevention_te": [
+      "వెచ్చని ద్రవాలు త్రాగండి",
+      "వ్యక్తిగత పరిశుభ్రత పాటించండి",
+      "చలిని నివారించండి"
+    ],
+
+    "treatment_en": [
+      "Take adequate rest",
+      "Drink warm water or herbal drinks",
+      "Use paracetamol if required (awareness only)"
+    ],
+    "treatment_te": [
+      "సరిపడా విశ్రాంతి తీసుకోండి",
+      "వెచ్చని నీరు లేదా గృహ ఔషధాలు తీసుకోండి",
+      "అవసరమైతే పారాసిటమాల్ ఉపయోగించండి (అవగాహన కోసం మాత్రమే)"
+    ],
+
+    "guidance_en": [
+      "Monitor symptoms daily",
+      "Consult a doctor if cold lasts more than 3 days"
+    ],
+    "guidance_te": [
+      "ప్రతిరోజూ లక్షణాలను గమనించండి",
+      "3 రోజులు మించినా తగ్గకపోతే వైద్యుడిని సంప్రదించండి"
+    ]
+  },
+
+  "Fever": {
+    "symptoms_en": ["fever", "body pain", "fatigue", "chills"],
+    "symptoms_te": ["జ్వరం", "శరీర నొప్పి", "అలసట", "చలి"],
+
+    "risk_en": "Medium",
+    "risk_te": "మధ్యస్థం",
+
+    "prevention_en": [
+      "Drink plenty of fluids",
+      "Take adequate rest",
+      "Avoid crowded places"
+    ],
+    "prevention_te": [
+      "ఎక్కువ ద్రవాలు త్రాగండి",
+      "సరిపడా విశ్రాంతి తీసుకోండి",
+      "జనం ఎక్కువగా ఉన్న చోట్లకు వెళ్లకండి"
+    ],
+
+    "treatment_en": [
+      "Take rest",
+      "Use paracetamol if required (awareness only)",
+      "Drink clean or boiled water"
+    ],
+    "treatment_te": [
+      "విశ్రాంతి తీసుకోండి",
+      "అవసరమైతే పారాసిటమాల్ ఉపయోగించండి (అవగాహన కోసం మాత్రమే)",
+      "శుభ్రమైన లేదా మరిగించిన నీరు త్రాగండి"
+    ],
+
+    "guidance_en": [
+      "Check body temperature regularly",
+      "Visit a doctor if fever lasts more than 2 days"
+    ],
+    "guidance_te": [
+      "శరీర ఉష్ణోగ్రతను క్రమం తప్పకుండా తనిఖీ చేయండి",
+      "2 రోజులకు మించినా జ్వరం తగ్గకపోతే వైద్యుడిని సంప్రదించండి"
+    ]
+  },
+
+  "Stomach Infection": {
+    "symptoms_en": ["stomach pain", "vomiting", "diarrhea", "nausea"],
+    "symptoms_te": ["కడుపు నొప్పి", "వాంతులు", "విరేచనాలు", "వికారంగా ఉండటం"],
+
+    "risk_en": "Medium",
+    "risk_te": "మధ్యస్థం",
+
+    "prevention_en": [
+      "Drink clean water",
+      "Eat fresh home food",
+      "Avoid outside food"
+    ],
+    "prevention_te": [
+      "శుభ్రమైన నీరు త్రాగండి",
+      "ఇంటి తాజా ఆహారం తీసుకోండి",
+      "బయటి ఆహారం నివారించండి"
+    ],
+
+    "treatment_en": [
+      "Drink ORS",
+      "Eat light food",
+      "Take rest"
+    ],
+    "treatment_te": [
+      "ORS ద్రవాలు త్రాగండి",
+      "తేలికపాటి ఆహారం తీసుకోండి",
+      "విశ్రాంతి తీసుకోండి"
+    ],
+
+    "guidance_en": [
+      "Avoid dehydration",
+      "Go to hospital if unable to eat or drink"
+    ],
+    "guidance_te": [
+      "డీహైడ్రేషన్ నివారించండి",
+      "ఆహారం లేదా నీరు తీసుకోలేకపోతే ఆసుపత్రికి వెళ్లండి"
+    ]
+  },
+
+  "Emergency Condition": {
+    "symptoms_en": ["chest pain", "breathing problem", "unconscious"],
+    "symptoms_te": ["ఛాతీ నొప్పి", "శ్వాస తీసుకోవడంలో ఇబ్బంది", "స్పృహ కోల్పోవడం"],
+
+    "risk_en": "High",
+    "risk_te": "అత్యధిక",
+
+    "emergency": true,
+
+    "guidance_en": [
+      "Call ambulance immediately",
+      "Go to nearest hospital"
+    ],
+    "guidance_te": [
+      "వెంటనే అంబులెన్స్‌కు కాల్ చేయండి",
+      "సమీప ఆసుపత్రికి వెళ్లండి"
+    ]
+  }
+}
