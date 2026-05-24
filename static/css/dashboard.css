@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fb;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(90deg, #0d47a1, #1976d2);
+    color: white;
+    padding: 18px 30px;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* MAIN LAYOUT */
+.dashboard {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* LEFT PANEL */
+.left-panel {
+    width: 30%;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.left-panel h3 {
+    margin-top: 0;
+    color: #0d47a1;
+}
+
+.left-panel input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #1976d2;
+    color: white;
+}
+
+.btn-secondary {
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid #1976d2;
+    color: #1976d2;
+}
+
+video {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+/* RIGHT PANEL */
+.right-panel {
+    width: 70%;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.card h4 {
+    margin-top: 0;
+    color: #0d47a1;
+}
+
+/* CHAT RESPONSE */
+.ai-response {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+/* RISK BADGE */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.low {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.medium {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.high {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* PROGRESS */
+.progress {
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #1976d2;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    padding: 15px;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .dashboard {
+        flex-direction: column;
+    }
+    .left-panel, .right-panel {
+        width: 100%;
+    }
+}

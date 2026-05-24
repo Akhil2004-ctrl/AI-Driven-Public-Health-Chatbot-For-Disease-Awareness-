@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Public Health Dashboard</title>
+  <link rel="stylesheet" href="/static/css/dashboard_v2.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <h2>🩺 AI-Driven Public Health Chatbot</h2>
+  <span>Health Awareness System</span>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <h3>Patient Interaction</h3>
+
+    <label>Enter Symptoms</label>
+    <input id="msg" placeholder="e.g. cold, fever, headache">
+
+    <div class="btn-group">
+      <button onclick="send()">Analyze</button>
+      <button class="voice" onclick="startVoice()">🎙 Voice</button>
+    </div>
+
+    <button class="camera" onclick="openCamera()">📷 Open Camera</button>
+    <button class="camera" onclick="captureImage()">📸 Capture</button>
+
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <div class="card">
+      <h4>AI Health Response</h4>
+      <div id="chat" class="chat-box">
+        <p class="bot">Please enter your symptoms to begin analysis.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Health Summary</h4>
+      <p><b>Condition:</b> <span id="cond">-</span></p>
+      <p><b>Risk Level:</b> <span id="risk">-</span></p>
+      <p><b>Advice:</b> <span id="adv">-</span></p>
+    </div>
+
+    <div class="note">
+      ⚠️ This system provides health awareness only. Not a medical diagnosis.
+    </div>
+
+  </div>
+</div>
+
+<script>
+let visualHint = null;
+let videoStream = null;
+
+/* Voice Input */
+function startVoice(){
+  const rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  rec.lang = "en-IN";
+  rec.start();
+  rec.onresult = e => document.getElementById("msg").value = e.results[0][0].transcript;
+}
+
+/* Camera */
+function openCamera(){
+  navigator.mediaDevices.getUserMedia({video:true})
+    .then(stream=>{
+      videoStream = stream;
+      document.getElementById("video").srcObject = stream;
+    })
+    .catch(()=>alert("Camera access denied"));
+}
+
+function captureImage(){
+  const video=document.getElementById("video");
+  const canvas=document.getElementById("canvas");
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+  canvas.getContext("2d").drawImage(video,0,0);
+  const image=canvas.toDataURL("image/png");
+
+  fetch("/scan-body",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({image:image})
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    visualHint=d.visual_hint;
+    alert("Scan result: "+visualHint);
+  });
+
+  videoStream.getTracks().forEach(t=>t.stop());
+}
+
+/* Send to chatbot */
+function send(){
+  let msg=document.getElementById("msg").value;
+  if(!msg) return;
+
+  fetch("/chat",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      user_id:"final_user",
+      message:msg,
+      visual_hint:visualHint
+    })
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    document.getElementById("chat").innerHTML =
+      "<p class='bot'>"+d.text+"</p>";
+
+    document.getElementById("cond").innerText = d.disease || "-";
+    document.getElementById("risk").innerText = d.risk || "-";
+    document.getElementById("adv").innerText = d.advice || "-";
+  });
+}
+</script>
+
+</body>
+</html>

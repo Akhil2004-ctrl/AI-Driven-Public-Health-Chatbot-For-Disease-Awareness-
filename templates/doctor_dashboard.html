@@ -1,0 +1,10 @@
+<h2>👨‍⚕️ Doctor Dashboard</h2>
+{% for user, data in patients.items() %}
+  <h4>{{ user }}</h4>
+  <ul>
+    {% for h in data.history %}
+      <li>{{ h.text }}</li>
+    {% endfor %}
+  </ul>
+{% endfor %}
+<a href="/logout">Logout</a>

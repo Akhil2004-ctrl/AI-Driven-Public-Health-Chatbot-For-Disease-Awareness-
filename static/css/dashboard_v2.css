@@ -1,0 +1,91 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial;
+  background: #f2f5f9;
+}
+
+/* Top Bar */
+.topbar {
+  background: #0d47a1;
+  color: white;
+  padding: 15px 30px;
+}
+.topbar h2 { margin: 0; }
+.topbar span { font-size: 13px; opacity: 0.8; }
+
+/* Layout */
+.main-layout {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* Left Panel */
+.left-panel {
+  width: 30%;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+.left-panel h3 { margin-top: 0; }
+.left-panel input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px;
+}
+.btn-group button {
+  width: 48%;
+  padding: 10px;
+  margin-right: 2%;
+}
+.voice { background: #00897b; color: white; border: none; }
+.camera {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  background: #3949ab;
+  color: white;
+  border: none;
+}
+video {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+/* Right Panel */
+.right-panel {
+  width: 70%;
+}
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.chat-box {
+  background: #e3f2fd;
+  padding: 10px;
+  border-radius: 8px;
+}
+.bot {
+  background: #bbdefb;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* Note */
+.note {
+  font-size: 12px;
+  color: #555;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column;
+  }
+  .left-panel, .right-panel {
+    width: 100%;
+  }
+}

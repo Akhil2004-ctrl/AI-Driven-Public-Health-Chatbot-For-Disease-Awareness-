@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Public Health Chatbot</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>🩺 AI-Driven Public Health Chatbot</h2>
+    <p>English | తెలుగు — Disease Awareness System</p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+        <h3>Patient Input</h3>
+
+        <label>Enter Symptoms</label>
+        <input id="msg" placeholder="e.g. fever, జ్వరం, cough">
+
+        <button class="btn btn-primary" onclick="send()">Analyze</button>
+        <button class="btn btn-outline" onclick="startVoice()">🎙 Voice Input</button>
+
+        <button class="btn btn-secondary" onclick="openCamera()">📷 Open Camera</button>
+        <button class="btn btn-secondary" onclick="captureImage()">📸 Capture</button>
+
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+        <!-- AI HEALTH ANALYSIS -->
+        <div class="card">
+            <h4>AI Health Analysis</h4>
+            <p id="analysis_en">-</p>
+            <p id="analysis_te" style="color:#2e7d32;">-</p>
+        </div>
+
+        <!-- 📷 SCAN RESULT -->
+        <div class="card">
+            <h4>📷 Scan Result</h4>
+            <p><b>Result:</b> <span id="scan_en">-</span></p>
+            <p style="color:#2e7d32;"><b>ఫలితం:</b> <span id="scan_te">-</span></p>
+
+            <button class="btn btn-outline" onclick="playTeluguVoice()">
+                🔊 తెలుగు వాయిస్ వినండి
+            </button>
+        </div>
+
+        <!-- HEALTH SUMMARY -->
+        <div class="card">
+            <h4>Health Summary</h4>
+
+            <p>
+                <b>Condition:</b>
+                <span id="condition_en">-</span> /
+                <span id="condition_te" style="color:#2e7d32;">-</span>
+            </p>
+
+            <p>
+                <b>Risk Level:</b>
+                <span id="risk_en">-</span>
+                (<span id="confidence">0</span>%) /
+                <span id="risk_te" style="color:#2e7d32;">-</span>
+            </p>
+
+            <div class="progress">
+                <div id="riskBar" class="progress-bar" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- 💊 TREATMENT -->
+        <div class="card">
+            <h4>💊 Treatment Methods</h4>
+            <ul id="treatmentList"></ul>
+            <ul id="treatmentList_te" style="color:#2e7d32;"></ul>
+        </div>
+
+        <!-- 🧭 GUIDANCE -->
+        <div class="card">
+            <h4>🧭 Basic Health Guidance</h4>
+            <ul id="guidanceList"></ul>
+            <ul id="guidanceList_te" style="color:#2e7d32;"></ul>
+        </div>
+
+        <!-- 🚨 EMERGENCY -->
+        <div class="card">
+            <h4>📞 Emergency Contact</h4>
+            <p>🚑 Ambulance: <a href="tel:108">108</a></p>
+            <p>☎️ Emergency: <a href="tel:112">112</a></p>
+            <p>🏥 Helpline: <a href="tel:104">104</a></p>
+        </div>
+
+        <!-- 🏥 HOSPITAL LOCATOR -->
+        <div class="card">
+            <h4>🏥 Find Nearby Hospitals</h4>
+            <input id="city" placeholder="Enter city (Hyderabad, Kurnool)">
+            <button class="btn btn-primary" onclick="findHospitals()">Search</button>
+            <ul id="hospitalList"></ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    ⚠️ Health awareness only – Not medical diagnosis
+</div>
+
+<script>
+let visualHint = null;
+let stream = null;
+let lastTeluguText = "";
+
+/* 🎙 VOICE INPUT */
+function startVoice() {
+    const rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    rec.lang = "en-IN";
+    rec.start();
+    rec.onresult = e => msg.value = e.results[0][0].transcript;
+}
+
+/* 📷 CAMERA */
+function openCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(s => {
+            stream = s;
+            video.srcObject = s;
+        });
+}
+
+function captureImage() {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+
+    fetch("/scan-body", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: canvas.toDataURL("image/png") })
+    })
+    .then(r => r.json())
+    .then(d => {
+        scan_en.innerText = d.scan_en;
+        scan_te.innerText = d.scan_te;
+        lastTeluguText = d.scan_te;
+    });
+
+    if (stream) stream.getTracks().forEach(t => t.stop());
+}
+
+/* 🔊 TELUGU VOICE */
+function playTeluguVoice() {
+    if (!lastTeluguText) return;
+    const u = new SpeechSynthesisUtterance(lastTeluguText);
+    u.lang = "te-IN";
+    speechSynthesis.speak(u);
+}
+
+/* 🤖 CHATBOT */
+function send() {
+    fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            user_id: "user1",
+            message: msg.value,
+            visual_hint: visualHint
+        })
+    })
+    .then(r => r.json())
+    .then(d => {
+        analysis_en.innerText = d.analysis_en;
+        analysis_te.innerText = d.analysis_te;
+
+        condition_en.innerText = d.condition_en;
+        condition_te.innerText = d.condition_te;
+
+        risk_en.innerText = d.risk_en;
+        risk_te.innerText = d.risk_te;
+        confidence.innerText = d.confidence;
+        riskBar.style.width = d.confidence + "%";
+
+        treatmentList.innerHTML = "";
+        treatmentList_te.innerHTML = "";
+        d.treatment_methods.forEach(t => treatmentList.innerHTML += `<li>${t}</li>`);
+        d.treatment_methods_te.forEach(t => treatmentList_te.innerHTML += `<li>${t}</li>`);
+
+        guidanceList.innerHTML = "";
+        guidanceList_te.innerHTML = "";
+        d.basic_guidance.forEach(g => guidanceList.innerHTML += `<li>${g}</li>`);
+        d.basic_guidance_te.forEach(g => guidanceList_te.innerHTML += `<li>${g}</li>`);
+
+        if (d.emergency) alert("🚨 Emergency detected! Go to hospital immediately.");
+    });
+}
+
+/* 🏥 HOSPITAL SEARCH */
+function findHospitals() {
+    fetch("/find-hospitals", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ city: city.value })
+    })
+    .then(r => r.json())
+    .then(d => {
+        hospitalList.innerHTML = "";
+        d.hospitals.forEach(h =>
+            hospitalList.innerHTML += `<li>${h.name} – <a href="tel:${h.phone}">${h.phone}</a></li>`
+        );
+    });
+}
+</script>
+
+</body>
+</html>
